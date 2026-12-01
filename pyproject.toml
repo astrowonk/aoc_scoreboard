@@ -1,0 +1,29 @@
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aoc_scoreboard"
+dynamic = ["version"]
+authors = [
+    { name = "Marcos Huerta", email = "marcos@marcoshuerta.com" },
+]
+description = "Load local scoreboard data from Advent of Code to pandas dataframes"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+dependencies = ["pandas"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/astrowonk/aoc_scoreboard"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aoc_scoreboard.py"]
+
+[tool.setuptools.dynamic]
+version = { attr = "aoc_scoreboard.__VERSION__" }
